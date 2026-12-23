@@ -1,25 +1,37 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:recipe_app/Model/recipe.dart';
+import 'package:recipe_app/Model/product.dart';
 
 void main() {
-  runApp(const RecipeApp());
+  runApp(const UniqloApp());
 }
 
-class RecipeApp extends StatelessWidget {
-  const RecipeApp({super.key});
+class UniqloApp extends StatelessWidget {
+  const UniqloApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(appBarTheme: const AppBarTheme(centerTitle: true)),
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFFE50012),
+          primary: const Color(0xFFE50012),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFE50012),
+          foregroundColor: Colors.white,
+          centerTitle: true,
+        ),
+      ),
       home: Scaffold(
-        appBar: AppBar(title: const Text('Recipe Calculator')),
+        appBar: AppBar(title: const Text('UNIQLO')),
         body: SafeArea(
           child: ListView.builder(
+            padding: const EdgeInsets.symmetric(vertical: 8),
             itemBuilder: (context, index) {
-              return buildRecipeCard(Recipe.samples[index]);
+              return buildProductCard(Product.products[index]);
             },
-            itemCount: Recipe.samples.length,
+            itemCount: Product.products.length,
           ),
         ),
       ),
@@ -27,22 +39,33 @@ class RecipeApp extends StatelessWidget {
   }
 }
 
-Widget buildRecipeCard(Recipe recipe) {
+Widget buildProductCard(Product product) {
   return Card(
-    margin: const EdgeInsets.all(8),
+    margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
     clipBehavior: Clip.antiAlias,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Image.asset(recipe.imageUrl, fit: BoxFit.cover),
-        Padding(
-          padding: const EdgeInsets.all(12),
-          child: Text(
-            recipe.imgLabel,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-          ),
+    child: ListTile(
+      contentPadding: const EdgeInsets.all(12),
+      leading: Container(
+        width: 72,
+        height: 72,
+        decoration: BoxDecoration(
+          color: product.color,
+          borderRadius: BorderRadius.circular(8),
         ),
-      ],
+        child: Icon(product.icon, size: 38, color: Colors.black87),
+      ),
+      title: Text(
+        product.name,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      ),
+      subtitle: Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text(
+          '${product.category}  |  ${product.price}',
+          style: const TextStyle(fontSize: 14),
+        ),
+      ),
+      trailing: const Icon(Icons.chevron_right),
     ),
   );
 }
